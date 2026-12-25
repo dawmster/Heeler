@@ -29,6 +29,19 @@ final class PushRegistrationDelegate: NSObject, UIApplicationDelegate {
 
     func application(
         _ application: UIApplication,
+        configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        if session.role == .windowExternalDisplayNonInteractive,
+            UIDevice.current.userInterfaceIdiom == .phone
+        {
+            return GlassesSceneDelegate.configuration()
+        }
+        return UISceneConfiguration(name: nil, sessionRole: session.role)
+    }
+
+    func application(
+        _ application: UIApplication,
         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
     ) {
         registration.deviceTokenDidArrive(deviceToken)

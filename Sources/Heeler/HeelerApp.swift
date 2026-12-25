@@ -66,6 +66,8 @@ struct HeelerApp: App {
     }
 
     private func productionContent(route: Binding<AgentRoute?>) -> some View {
-        ContentView(app: pushDelegate.appModel, windowRoute: route)
+        GlassesPhoneRoot(stores: pushDelegate.appModel.glassesStores) {
+            ContentView(app: pushDelegate.appModel, windowRoute: route)
+        }
     }
 }

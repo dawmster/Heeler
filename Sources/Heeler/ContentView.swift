@@ -280,7 +280,7 @@ private struct RestoredAgentReconciler: ViewModifier {
 }
 
 @MainActor
-private final class KeyboardInteractivePromptPresenter {
+final class KeyboardInteractivePromptPresenter {
     static let shared = KeyboardInteractivePromptPresenter()
 
     private enum Phase {
@@ -400,8 +400,7 @@ private final class KeyboardInteractivePromptPresenter {
     }
 
     private static func topmostPresenter() -> UIViewController? {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-        let orderedScenes = scenes.sorted { lhs, rhs in
+        let orderedScenes = UIApplication.shared.phoneWindowScenes.sorted { lhs, rhs in
             priority(lhs.activationState) < priority(rhs.activationState)
         }
         for scene in orderedScenes {

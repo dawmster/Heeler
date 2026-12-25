@@ -100,7 +100,7 @@ final class ASWebAuthSessionProvider: NSObject, StepCAWebAuthSessionProvider, AS
     }
 
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let scenes = UIApplication.shared.phoneWindowScenes
         if let active = scenes.first(where: { $0.activationState == .foregroundActive }),
            let keyWindow = active.windows.first(where: \.isKeyWindow)
         {

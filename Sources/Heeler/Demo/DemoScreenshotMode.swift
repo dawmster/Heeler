@@ -76,6 +76,7 @@ import HeelerDomain
         @State private var activity: AppActivityCoordinator
         @State private var hostRemoval: HostRemovalDependencies
         @State private var hostUpdates: HostUpdatesStore
+        @State private var glassesDirectory = AgentSceneDirectory()
         @State private var diffLayout = DiffLayoutSettings(defaults: DemoScreenshotFixture.makeDefaults(), offersSideBySide: UIDevice.current.userInterfaceIdiom == .pad)
         @State private var voiceInput = VoiceInputSession(
             settings: VoiceInputSettings(
@@ -111,26 +112,34 @@ import HeelerDomain
                 snippets: snippets)
         }
 
+        private var glassesStores: GlassesStores {
+            GlassesStores(
+                console: console, hosts: hosts, terminal: terminal, detailSurface: detailSurface,
+                activity: activity, sceneDirectory: glassesDirectory, start: {})
+        }
+
         private var reachableHosts: Set<Host.ID> {
             Set(hosts.hosts.map(\.id).filter(console.canReachNotificationFiles))
         }
 
         var body: some View {
-            ConsoleView(
-                hosts: hosts,
-                console: console,
-                terminal: terminal,
-                inputMode: inputMode,
-                detailSurface: detailSurface,
-                appearance: appearance,
-                pushRegistration: pushRegistration,
-                notificationPreferences: notificationPreferences,
-                relaySettings: relaySettings,
-                notificationRouter: notificationRouter,
-                bannerStore: bannerStore,
-                liveActivities: liveActivities,
-                activity: activity
-            )
+            GlassesPhoneRoot(stores: glassesStores, isEnabled: onExitDemo == nil) {
+                ConsoleView(
+                    hosts: hosts,
+                    console: console,
+                    terminal: terminal,
+                    inputMode: inputMode,
+                    detailSurface: detailSurface,
+                    appearance: appearance,
+                    pushRegistration: pushRegistration,
+                    notificationPreferences: notificationPreferences,
+                    relaySettings: relaySettings,
+                    notificationRouter: notificationRouter,
+                    bannerStore: bannerStore,
+                    liveActivities: liveActivities,
+                    activity: activity
+                )
+            }
             .appAppearance(appearance, themes: terminalThemes)
             .safeAreaInset(edge: .top, spacing: 0) {
                 if onExitDemo != nil || onAddYourHost != nil {

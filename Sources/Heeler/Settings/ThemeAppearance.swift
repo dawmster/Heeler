@@ -58,8 +58,8 @@ final class SceneAppearance {
     }
 
     private static func initialColorScheme() -> ColorScheme {
-        if let style = UIApplication.shared.connectedScenes
-            .compactMap({ ($0 as? UIWindowScene)?.traitCollection.userInterfaceStyle })
+        if let style = UIApplication.shared.phoneWindowScenes
+            .map(\.traitCollection.userInterfaceStyle)
             .first(where: { $0 != .unspecified })
         {
             return style == .dark ? .dark : .light
